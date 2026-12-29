@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="104dp"
+    android:layout_height="match_parent"
+    android:layout_marginHorizontal="5dp"
+    android:clickable="true"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true">
+
+    <!-- Floating White Pill Tooltip Above Focused App -->
+    <TextView
+        android:id="@+id/tvDockTooltip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="-34dp"
+        android:alpha="0"
+        android:background="@drawable/bg_tooltip_pill"
+        android:elevation="8dp"
+        android:maxLines="1"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:text="App"
+        android:textColor="#0F172A"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- App Banner / Icon Tile -->
+    <FrameLayout
+        android:id="@+id/dockCard"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/ivDockBanner"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#1E222D"
+            android:clipToOutline="true"
+            android:padding="6dp"
+            android:scaleType="fitCenter" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_dock_item_frame" />
+    </FrameLayout>
+</FrameLayout>
