@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0C10"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Full-Bleed Crossfading Hero Backdrop -->
+    <ImageView
+        android:id="@+id/ivHeroBack"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop" />
+
+    <ImageView
+        android:id="@+id/ivHeroFront"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop" />
+
+    <!-- Directional Dark Scrims for Crisp Typography -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hero_scrim_left" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hero_scrim_bottom" />
+
+    <!-- Top Navigation & Status Bar -->
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="44dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="12dp">
+
+        <!-- Left Category Pills -->
+        <LinearLayout
+            android:id="@+id/tabContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tabForYou"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tab_pill"
+                android:focusable="true"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="8dp"
+                android:text="For you"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabMovies"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_tab_pill"
+                android:focusable="true"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="8dp"
+                android:text="Movies"
+                android:textColor="#CBD5E1"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tabShows"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_tab_pill"
+                android:focusable="true"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="8dp"
+                android:text="Shows"
+                android:textColor="#CBD5E1"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tabApps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_tab_pill"
+                android:focusable="true"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="8dp"
+                android:text="Apps"
+                android:textColor="#CBD5E1"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Right Status Pill & Digital Clock -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvWeatherPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_meta_pill"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="●  Indore  24°"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp" />
+
+            <TextClock
+                android:id="@+id/tvClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="hh:mm"
+                android:format24Hour="HH:mm"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- HOME VIEW: Hero Info + Trending Posters + Floating App Dock -->
+    <LinearLayout
+        android:id="@+id/homeContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingTop="84dp">
+
+        <!-- Hero Metadata Block -->
+        <LinearLayout
+            android:layout_width="560dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingStart="48dp">
+
+            <TextView
+                android:id="@+id/tvHeroSource"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="New on Prime Video"
+                android:textColor="#E2E8F0"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHeroTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="The Long Summer"
+                android:textColor="#FFFFFF"
+                android:textSize="44sp"
+                android:textStyle="bold" />
+
+            <!-- Metadata Pills Row -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvMetaType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_meta_pill"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="Movie"
+                    android:textColor="#F1F5F9"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvMetaGenre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_meta_pill"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="Drama"
+                    android:textColor="#F1F5F9"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvMetaDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_meta_pill"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="1h 48m"
+                    android:textColor="#F1F5F9"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvHeroSynopsis"
+                android:layout_width="480dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="2dp"
+                android:maxLines="2"
+                android:text="Three friends, one road, and the last August before everything changes."
+                android:textColor="#CBD5E1"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- "Trending in your apps" Poster Carousel -->
+        <TextView
+            android:id="@+id/tvRowTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="48dp"
+            android:layout_marginBottom="8dp"
+            android:text="Trending in your apps"
+            android:textColor="#F8FAFC"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTrending"
+            android:layout_width="match_parent"
+            android:layout_height="172dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingHorizontal="44dp" />
+
+        <!-- Bottom Floating Frosted App Dock -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="112dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="76dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:background="@drawable/bg_dock_container"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center"
+                android:paddingHorizontal="12dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvDock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- APPS DRAWER VIEW (Shown when "Apps" tab is selected) -->
+    <LinearLayout
+        android:id="@+id/appsDrawerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E60A0C10"
+        android:orientation="vertical"
+        android:paddingHorizontal="48dp"
+        android:paddingTop="88dp"
+        android:paddingBottom="24dp"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="Installed Apps  •  Hold OK on any tile to Pin or Manage"
+                android:textColor="#CBD5E1"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnInputs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tab_pill"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp"
+                    android:text="Inputs"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/btnSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_tab_pill"
+                    android:focusable="true"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="8dp"
+                    android:text="Settings"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAllApps"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="6dp" />
+    </LinearLayout>
+</FrameLayout>
